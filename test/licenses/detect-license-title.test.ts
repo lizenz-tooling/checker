@@ -156,5 +156,15 @@ describe('license parser', () => {
 				expect(detectLicenseTitle(licenseType)).toBe(licenseType);
 			}
 		);
+
+		it('should parse a LicenseRef with an exception', () => {
+			const licenseType = 'LicenseRef-Custom WITH LLVM-exception';
+
+			expect(detectLicenseTitle(licenseType)).toBe(licenseType);
+		});
+
+		it('should reject a LicenseRef expression with a missing exception', () => {
+			expect(detectLicenseTitle('LicenseRef-Custom WITH')).toBeNull();
+		});
 	});
 });
