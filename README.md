@@ -6,6 +6,19 @@ that you want to allow / disallow in your project.
 This package derives from the original `license-checker` work by Dav Glass and the updated `license-checker-rseidelsohn`
 maintained by Roman Seidelsohn and Roland Hummel.
 
+## Migration to 1.0.0
+
+Choose the migration path for the package you currently use:
+
+- [Migrating from `license-checker`](docs/migration-from-license-checker.md)
+- [Migrating from `license-checker-rseidelsohn` 6.0.0](docs/migration-from-license-checker-rseidelsohn.md). For older
+  fork versions, first complete the migration to 6.0.0 documented in the
+  [predecessor project](https://github.com/RSeidelsohn/license-checker-rseidelsohn#readme).
+
+The [compatibility comparison](docs/migration-compatibility.md) records the compared versions, behavior shared by both
+migration paths, and verification limits. These guides describe the planned 1.0.0 behavior in this repository;
+installation examples targeting 1.0.0 apply once that version is published.
+
 ## Installation
 
 It is recommended to install the package:
@@ -30,7 +43,7 @@ Now, you can use the binary `license-checker` in your npm scripts. An example fo
   // ...
   "scripts": {
     // ...
-    "ensureValidLicenses": "license-check --excludePackages foo,bar --failOn GPL-3.0-or-later --json"
+    "ensureValidLicenses": "license-checker --excludePackages 'foo;bar' --failOn GPL-3.0-or-later --json"
   }
   // ...
 }
@@ -39,7 +52,7 @@ Now, you can use the binary `license-checker` in your npm scripts. An example fo
 Alternatively, you can run it with `npx`:
 
 ```shell
-npx @lizenz/checker --excludePackages foo,bar --failOn GPL-3.0-or-later --json
+npx @lizenz/checker --excludePackages 'foo;bar' --failOn GPL-3.0-or-later --json
 ```
 
 ## Command line options
@@ -83,8 +96,8 @@ All CLI options in alphabetical order:
 
 Deprecated CLI options that still work, but will be removed in the future to reduce clutter and simplify usage:
 
-- `--angularCli`: synonym for the plain vertical output mode; the frozen compatibility baseline retains its historic
-  behavior.
+- `--angularCli`: retained for compatibility, but a historic spelling mismatch means it selects tree output. Use
+  `--plainVertical` for plain vertical output.
 - `--direct`: compatibility alias for dependency depth. `--direct` or `--direct=true` means `--depth=0`; a numeric value
   behaves like the same `--depth` value. If both options are present, `--depth` takes precedence. New invocations should
   use `--depth` directly.
