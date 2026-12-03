@@ -96,10 +96,10 @@ When several "output" flags are present, precedence is JSON, CSV, Markdown, Summ
 When you have installed the package into your project, you can call it programmatically:
 
 ```ts
-import {runLicenseCheck} from '@lizenz/checker';
+import { runLicenseCheck } from '@lizenz/checker';
 
 const modules = await runLicenseCheck({
-    start: process.cwd()
+	start: process.cwd(),
 });
 ```
 
