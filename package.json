@@ -52,16 +52,16 @@
 		"oss"
 	],
 	"dependencies": {
-		"@npmcli/arborist": "10.0.5",
-		"@npmcli/package-json": "8.0.1",
-		"chalk": "6.0.1",
-		"debug": "4.4.3",
-		"nopt": "10.0.1",
-		"semver": "7.8.6",
-		"spdx-correct": "4.0.0",
-		"spdx-expression-parse": "5.0.0",
-		"spdx-satisfies": "6.0.1",
-		"treeify": "1.1.0"
+		"@npmcli/arborist": "^10.0.5",
+		"@npmcli/package-json": "^8.0.1",
+		"chalk": "^6.0.1",
+		"debug": "^4.4.3",
+		"nopt": "^10.0.1",
+		"semver": "^7.8.6",
+		"spdx-correct": "^4.0.0",
+		"spdx-expression-parse": "^5.0.0",
+		"spdx-satisfies": "^6.0.0",
+		"treeify": "^1.1.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.9",
