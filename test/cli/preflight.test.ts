@@ -13,6 +13,14 @@ describe('exitProcessOrWarnIfNeeded', () => {
 		);
 	});
 
+	it('names onlyAllowExact when warning about commas in its list', () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+		exitProcessOrWarnIfNeeded({ parsedArgs: { onlyAllowExact: 'MIT,ISC' }, unknownArgs: [] });
+
+		expect(warn).toHaveBeenCalledWith(expect.stringContaining('--onlyAllowExact argument takes semicolons'));
+	});
+
 	it('exits and prints version output for version requests', () => {
 		vi.spyOn(console, 'error').mockImplementation(() => {});
 		vi.spyOn(process, 'exit').mockImplementation(((code?: string | number | null) => {
