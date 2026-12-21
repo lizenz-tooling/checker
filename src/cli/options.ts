@@ -27,6 +27,7 @@ type ArgumentValues = Record<string, unknown> & {
 	markdown?: boolean;
 	nopeer?: boolean;
 	onlyAllow?: string;
+	onlyAllowExact?: string;
 	onlyunknown?: boolean;
 	out?: string;
 	plainVertical?: boolean;
@@ -59,6 +60,7 @@ type NormalizedArguments = Omit<
 	failOn?: string;
 	help?: boolean;
 	onlyAllow?: string;
+	onlyAllowExact?: string;
 	relativeLicensePath: boolean;
 	relativeModulePath: boolean;
 	start: string;
@@ -93,6 +95,7 @@ export const knownOptions = {
 	markdown: Boolean,
 	nopeer: Boolean,
 	onlyAllow: String,
+	onlyAllowExact: String,
 	onlyunknown: Boolean,
 	out: path,
 	plainVertical: Boolean,

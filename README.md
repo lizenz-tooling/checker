@@ -82,7 +82,8 @@ All CLI options in alphabetical order:
 - `--limitAttributes`: restrict JSON output to a comma-separated list of fields.
 - `--markdown`: output Markdown.
 - `--nopeer`: skip peer dependencies.
-- `--onlyAllow`: fail on licenses outside a semicolon-separated allow-list.
+- `--onlyAllow`: allow license strings containing any entry in a semicolon-separated list.
+- `--onlyAllowExact`: require every reported license to match a full entry in a semicolon-separated list.
 - `--onlyunknown`: list only unknown or guessed licenses.
 - `--out`: write formatted output to a file.
 - `--plainVertical`: output license text in plain vertical format.
@@ -103,6 +104,19 @@ Deprecated CLI options that still work, but will be removed in the future to red
   use `--depth` directly.
 
 When several "output" flags are present, precedence is JSON, CSV, Markdown, Summary, Plain Vertical, then Tree.
+
+### Exact license matching
+
+Use `license-checker --onlyAllowExact 'MIT;ISC'` to accept only the reported labels `MIT` and `ISC`.
+The existing `--onlyAllow MIT` also accepts `MIT-0`, `MIT*` (a guess) and `LicenseRef-MITNC-1.0`
+because each contains the letters `MIT`.
+
+Matching is case-sensitive. List a complete expression such as `(MIT OR ISC)` as its own entry to allow it.
+For a package with an array of licenses, every item must match. The checker compares reported labels after
+filtering. It does not verify the contents of a license file against a declaration.
+
+Use one of `--onlyAllowExact`, `--onlyAllow` or `--failOn` at a time. The same exact check is available in
+the API as `runLicenseCheck({ start: process.cwd(), onlyAllowExact: 'MIT;ISC' })`.
 
 ## Programmatic API
 
