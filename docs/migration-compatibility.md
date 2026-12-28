@@ -1,4 +1,4 @@
-# Compatibility comparison for @lizenz/checker 1.0.0
+# **DRAFT**: Compatibility comparison for @lizenz/checker 1.0.0
 
 The supported migration paths are:
 

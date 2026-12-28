@@ -1,4 +1,4 @@
-# Migrating from license-checker-rseidelsohn 6.0.0 to @lizenz/checker 1.0.0
+# **DRAFT**: Migrating from license-checker-rseidelsohn 6.0.0 to @lizenz/checker 1.0.0
 
 This guide covers the final step from **`license-checker-rseidelsohn` 6.0.0** to **`@lizenz/checker` 1.0.0**.
 

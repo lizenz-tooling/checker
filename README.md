@@ -8,6 +8,9 @@ maintained by Roman Seidelsohn and Roland Hummel.
 
 ## Migration to 1.0.0
 
+⚠️ **Note:** 1.0.0 has not been released yet, as well as 6.0.0 of `license-checker-rseidelsohn` hasn't. We're working on
+it, though :) 
+
 Choose the migration path for the package you currently use:
 
 - [Migrating from `license-checker`](docs/migration-from-license-checker.md)
