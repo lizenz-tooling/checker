@@ -1,6 +1,6 @@
 {
 	"name": "@lizenz/checker",
-	"version": "0.0.2",
+	"version": "1.0.0",
 	"description": "Extract license information from installed npm packages",
 	"license": "BSD-3-Clause",
 	"type": "module",
