@@ -1,4 +1,4 @@
-# **DRAFT**: Migrating from license-checker to @lizenz/checker 1.0.0
+# Migrating from license-checker to @lizenz/checker 1.0.0
 
 This guide covers a **direct migration** from Dav Glass' original **`license-checker`**. No intermediate migration to
 `license-checker-rseidelsohn` is required. If you use that fork, follow its dedicated
