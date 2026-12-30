@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import packageJson from '../package.json' with { type: 'json' };
+import packageLockJson from '../package-lock.json' with { type: 'json' };
 import { runBin } from './test-helpers';
 
 const repoPath = path.resolve(import.meta.dirname, '..');
@@ -12,7 +13,9 @@ const licenseFileOnlyPath = path.join(fixturesPath, 'license-file-only');
 const fixturePackageName = 'custom-license@0.0.0';
 const fixtureLicense = 'Custom: http://example.com/dummy-license';
 const typesNodePackage = `@types/node@${packageJson.devDependencies['@types/node']}`;
-const spdxSatisfiesPackage = `spdx-satisfies@${packageJson.dependencies['spdx-satisfies']}`;
+// This uses the version from the package-lock file, since that may be more recent than the package file due to the
+// use of caret ranges.
+const spdxSatisfiesPackage = `spdx-satisfies@${packageLockJson.packages['node_modules/spdx-satisfies'].version}`;
 const tempPath = (name: string) => path.join(tmpdir(), `license-checker-rseidelsohn-${Date.now()}-${name}`);
 
 describe('license checker bin', { timeout: 10e3 }, () => {
