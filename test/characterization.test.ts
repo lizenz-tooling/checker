@@ -39,13 +39,14 @@ const stringOptions = [
 	'includePackages',
 	'limitAttributes',
 	'onlyAllow',
+	'onlyAllowExact',
 	'start',
 ] as const;
 
 const pathOptions = ['clarificationsFile', 'customPath', 'files', 'out'] as const;
 
 describe('all CLI options and shorthands', () => {
-	it('keeps the exact frozen list of 34 long options', () => {
+	it('keeps the exact frozen list of 35 long options', () => {
 		expect(Object.keys(knownOptions)).toEqual([
 			'angularCli',
 			'clarificationsFile',
@@ -71,6 +72,7 @@ describe('all CLI options and shorthands', () => {
 			'markdown',
 			'nopeer',
 			'onlyAllow',
+			'onlyAllowExact',
 			'onlyunknown',
 			'out',
 			'plainVertical',

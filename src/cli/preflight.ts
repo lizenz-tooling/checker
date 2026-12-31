@@ -6,6 +6,7 @@ interface PreflightArguments {
 	failOn?: string;
 	help?: boolean;
 	onlyAllow?: string;
+	onlyAllowExact?: string;
 	version?: boolean;
 }
 
@@ -47,10 +48,10 @@ export const exitProcessOrWarnIfNeeded = ({ unknownArgs, parsedArgs }: Preflight
 		process.exit(1);
 	}
 
-	const hasFailArgs = parsedArgs.failOn ?? parsedArgs.onlyAllow;
+	const hasFailArgs = parsedArgs.failOn ?? parsedArgs.onlyAllow ?? parsedArgs.onlyAllowExact;
 
 	if (hasFailArgs && hasFailArgs.indexOf(',') >= 0) {
-		const argName = parsedArgs.failOn ? 'failOn' : 'onlyAllow';
+		const argName = parsedArgs.failOn ? 'failOn' : parsedArgs.onlyAllow ? 'onlyAllow' : 'onlyAllowExact';
 		console.warn(
 			`Warning: The --${argName} argument takes semicolons as delimeters instead of commas (some license names can contain commas)`
 		);

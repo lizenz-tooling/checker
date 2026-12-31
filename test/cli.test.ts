@@ -108,6 +108,64 @@ describe('license checker bin', { timeout: 10e3 }, () => {
 		});
 	});
 
+	describe('--onlyAllowExact', () => {
+		const cwd = path.join(fixturesPath, 'license-ref');
+
+		it('preserves partial matching for --onlyAllow', async () => {
+			const legacy = await runBin(['--json', '--onlyAllow', 'MIT'], { cwd });
+			expect(legacy.code).toBe(0);
+			expect(JSON.parse(legacy.stdout)['license-ref@1.0.0'].licenses).toBe('LicenseRef-MITNC-1.0');
+		});
+
+		it.each([false, true])('rejects an unlisted LicenseRef with unknown=%s', async unknown => {
+			const args = ['--json', '--onlyAllowExact', 'MIT'];
+			if (unknown) {
+				args.push('--unknown');
+			}
+			const result = await runBin(args, { cwd });
+			expect(result.code).toBe(1);
+			expect(result.stdout).toBe('');
+			expect(result.stderr).toMatch(/license-ref@1\.0\.0.*LicenseRef-MITNC-1\.0.*--onlyAllowExact/);
+		});
+
+		it('accepts a complete custom identifier on the list', async () => {
+			const result = await runBin(['--json', '--onlyAllowExact', 'MIT; LicenseRef-MITNC-1.0'], { cwd });
+			expect(result.code).toBe(0);
+			expect(result.stderr).toBe('');
+			expect(JSON.parse(result.stdout)['license-ref@1.0.0'].licenses).toBe('LicenseRef-MITNC-1.0');
+		});
+
+		it('does not approve a guessed MIT license as MIT', async () => {
+			const result = await runBin(['--onlyAllowExact', 'MIT'], { cwd: licenseFileOnlyPath });
+			expect(result.code).toBe(1);
+			expect(result.stderr).toMatch(/MIT\*.*--onlyAllowExact/);
+		});
+
+		it.each([
+			['privateModule', 'UNLICENSED'],
+			['license-file-only', 'UNKNOWN'],
+		])('compares %s before colorizing the status label', async (fixture, label) => {
+			const result = await runBin(['--color', '--unknown', '--onlyAllowExact', label], {
+				cwd: path.join(fixturesPath, fixture),
+				env: { FORCE_COLOR: '1', NO_COLOR: undefined },
+			});
+			expect(result.code).toBe(0);
+			expect(result.stdout).toContain(label);
+		});
+
+		it('rejects a missing list instead of skipping the policy', async () => {
+			const result = await runBin(['--onlyAllowExact'], { cwd });
+			expect(result.code).toBe(1);
+			expect(result.stderr).toContain('--onlyAllowExact requires at least one license');
+		});
+
+		it('rejects conflicting flags', async () => {
+			const result = await runBin(['--onlyAllowExact', 'MIT', '--failOn', 'ISC'], { cwd });
+			expect(result.code).toBe(1);
+			expect(result.stderr).toContain('--onlyAllowExact cannot be combined');
+		});
+	});
+
 	it('should exit 1 without stdout if --onlyAllow rejects a license', async () => {
 		const { code, stderr, stdout } = await runBin(['--onlyAllow', 'MIT'], { cwd: fixturePath });
 

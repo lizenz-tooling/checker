@@ -83,8 +83,10 @@ export type LicenseCheckOptions = {
 	summary?: boolean;
 	/** Semicolon-separated licenses that cause the check to fail when found. */
 	failOn?: string;
-	/** Semicolon-separated licenses allowed by the check; any other license causes it to fail. */
+	/** Semicolon-separated entries matched as substrings of a license string. */
 	onlyAllow?: string;
+	/** Require every reported license to match a complete, case-sensitive entry in this semicolon-separated list. */
+	onlyAllowExact?: string;
 	/** Semicolon-separated `package@version` values to include exclusively. */
 	includePackages?: string;
 	/** Semicolon-separated `package@version` values to exclude. */
@@ -192,7 +194,7 @@ export async function runLicenseCheck(options: LicenseCheckOptions): Promise<Mod
 		optionsForReadingInstalledPackages.dev = false;
 	}
 
-	const { failOnLicenses, onlyAllowLicenses } = getLicensePolicy(options);
+	const licensePolicy = getLicensePolicy(options);
 	const clarifications = readClarifications(options.clarificationsFile);
 
 	let installedPackagesJson: RuntimeRecord;
@@ -229,7 +231,9 @@ export async function runLicenseCheck(options: LicenseCheckOptions): Promise<Mod
 	const excludeLicenses = parseLicenseFilter(options.excludeLicenses);
 	const includeLicenses = parseLicenseFilter(options.includeLicenses);
 
-	const colorizeString = (value: string): string => (colorize ? chalk.bold.red(value) : value);
+	// Delay styling status labels until after exact comparison. Keep legacy policies unchanged.
+	const colorizeString = (value: string): string =>
+		colorize && !licensePolicy.onlyAllowExactLicenses ? chalk.bold.red(value) : value;
 
 	for (const item of Object.keys(results).sort()) {
 		const moduleInfo = results[item] as ModuleInfo;
@@ -329,13 +333,20 @@ export async function runLicenseCheck(options: LicenseCheckOptions): Promise<Mod
 		resultJson = excludePrivatePackages(resultJson);
 	}
 
-	for (const packageName of Object.keys(resultJson)) {
+	for (const [packageName, moduleInfo] of Object.entries(resultJson)) {
 		throwIfLicensePolicyFails({
-			currentLicense: resultJson[packageName]?.licenses as string,
-			failOnLicenses,
-			onlyAllowLicenses,
+			...licensePolicy,
+			currentLicense: moduleInfo.licenses,
 			packageName,
 		});
+
+		if (
+			colorize &&
+			licensePolicy.onlyAllowExactLicenses &&
+			(moduleInfo.licenses === LICENSE_TITLE_UNKNOWN || moduleInfo.licenses === LICENSE_TITLE_UNLICENSED)
+		) {
+			moduleInfo.licenses = chalk.bold.red(moduleInfo.licenses);
+		}
 	}
 
 	if (noPackagesFoundError) {

@@ -57,7 +57,7 @@ Filtering runs in this order:
 1. Collect and deduplicate packages, applying scan scope and clarifications.
 2. Normalize missing/private/guessed licenses and apply `onlyunknown`.
 3. Apply license inclusion/exclusion, then package inclusion, package exclusion, prefix exclusion and private exclusion.
-4. Check `failOn` or `onlyAllow` against the remaining packages.
+4. Check `failOn`, `onlyAllow` or `onlyAllowExact` against the remaining packages.
 5. Write requested reports and license files; return the package map.
 
 Consequently, an excluded package is not checked by the policy. Excluding a parent package from the report does not
@@ -66,13 +66,13 @@ remove its dependencies. An empty result caused by package/license filters can s
 
 ## Lists, package selectors and license policies
 
-| Input                                | Separator                               | Example                    |
-| ------------------------------------ | --------------------------------------- | -------------------------- |
-| `includePackages`, `excludePackages` | Semicolon                               | `'react;@scope/pkg@1.2.3'` |
-| `excludePackagesStartingWith`        | Semicolon                               | `'@internal/;company-'`    |
-| `failOn`, `onlyAllow`                | Semicolon                               | `'MIT;ISC;Apache-2.0'`     |
-| `includeLicenses`, `excludeLicenses` | Comma; escape a literal comma with `\,` | `'MIT,ISC'`                |
-| CLI `limitAttributes`                | Comma                                   | `'licenses,repository'`    |
+| Input                                   | Separator                               | Example                    |
+| --------------------------------------- | --------------------------------------- | -------------------------- |
+| `includePackages`, `excludePackages`    | Semicolon                               | `'react;@scope/pkg@1.2.3'` |
+| `excludePackagesStartingWith`           | Semicolon                               | `'@internal/;company-'`    |
+| `failOn`, `onlyAllow`, `onlyAllowExact` | Semicolon                               | `'MIT;ISC;Apache-2.0'`     |
+| `includeLicenses`, `excludeLicenses`    | Comma; escape a literal comma with `\,` | `'MIT,ISC'`                |
+| CLI `limitAttributes`                   | Comma                                   | `'licenses,repository'`    |
 
 Quote lists in your shell. Package selectors are case-sensitive string matches: `react` matches `react@…` but not
 `react-dom@…`; `react@16` matches a version prefix and can also match `react@160…`. Even a complete version is a prefix,
@@ -92,6 +92,10 @@ License report filters and license policies have different matching rules:
   membership through the same `includes` call, rather than substring matching. Review policies against your real result
   shapes.
 - The CLI rejects using `failOn` and `onlyAllow` together. The API gives `failOn` precedence if both are supplied.
+- To opt into exact matching in `@lizenz/checker`, replace `onlyAllow` with `onlyAllowExact`. It requires at least
+  one nonempty entry and cannot be combined with either older policy. Entries are trimmed and case-sensitive.
+  Each reported value must match a complete entry, including any `*` suffix or SPDX operators. An array must
+  be nonempty and every member must be allowed. The checker does not evaluate the meaning of an SPDX expression.
 
 ## Output, custom formats and file paths
 

@@ -120,6 +120,7 @@ These are additions relative to the original, not required replacements for exis
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `--depth N`                                           | Set scan depth explicitly; 0 means root plus direct dependencies, 1 adds another dependency level |
 | `--includeLicenses 'MIT,ISC'`                         | Include matching licenses while retaining unknown entries for review                              |
+| `--onlyAllowExact 'MIT;ISC'`                          | Require each reported license to match a complete entry                                           |
 | `--excludePackagesStartingWith '@internal/;company-'` | Exclude package-name prefixes                                                                     |
 | `--relativeModulePath`                                | Make module `path` values relative to `start`                                                     |
 | `--nopeer`                                            | Skip peer dependencies                                                                            |
